@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rota Sul</title>
+<meta name="claude:search" content="Aplicativo instalável de viagem de moto: roteiro dia a dia com pontos de passagem, mapa com rota planejada e lugares visitados, diário de bordo geográfico com fotos e um álbum da aventura em linha do tempo. Visual de estrada, mata, serra e riacho. Parecido com um caderno de viagem, planner de road trip e álbum de fotos.">
+<meta name="theme-color" content="#1f3b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rota Sul">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+ <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#1f3b2d"/><path d="M6 31 L16 17 L22 24 L28 15 L38 31Z" fill="#fff"/><circle cx="31" cy="12" r="4" fill="#ef8f4f"/><path d="M14 40 C18 33 28 33 24 27" stroke="#ef8f4f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+ <span class="brand">Rota Sul</span>
+ <span class="ib plain" id="net" role="img" aria-label="Conexão"></span>
+ <a class="ib" href="#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+</div></header>
+
+<div class="wrap" id="top">
+ <div class="hero">
+  <svg class="scene" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estrada passando entre montanhas, mata de pinheiros e um riacho ao entardecer">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a3a"/><stop offset=".55" stop-color="#6c8c78"/><stop offset="1" stop-color="#e7c48d"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sky)"/>
+<circle cx="292" cy="92" r="20" fill="#f4d9a4" opacity=".9"/>
+<path d="M0 112 L40 86 L78 104 L120 70 L168 100 L214 78 L258 98 L300 64 L348 96 L400 80 V170 H0Z" fill="#7d9a8c" opacity=".75"/>
+<path d="M0 124 L52 100 L96 118 L150 92 L196 116 L246 96 L300 120 L352 100 L400 112 V170 H0Z" fill="#4f6f60"/>
+<g fill="#2f4f3e"><path d="M3.0 117.4L-0.3 132.9H6.2Z"/><path d="M16.1 111.8L12.0 131.2H20.1Z"/><path d="M31.3 110.2L27.3 129.2H35.3Z"/><path d="M50.2 114.8L47.1 129.5H53.2Z"/><path d="M65.5 107.5L60.8 129.7H70.1Z"/><path d="M79.0 114.4L74.7 134.7H83.2Z"/><path d="M97.6 116.9L93.9 134.9H101.4Z"/><path d="M108.1 108.2L103.4 130.7H112.9Z"/><path d="M124.4 115.7L121.2 130.9H127.6Z"/><path d="M146.0 116.7L142.7 132.5H149.3Z"/><path d="M159.7 114.6L156.0 132.3H163.5Z"/><path d="M169.8 115.6L166.7 130.2H172.9Z"/><path d="M190.9 112.6L187.1 130.9H194.7Z"/><path d="M205.4 112.3L201.5 130.8H209.3Z"/><path d="M222.7 109.5L218.3 130.5H227.1Z"/><path d="M236.1 115.0L232.0 134.3H240.1Z"/><path d="M252.9 118.0L249.3 134.9H256.4Z"/><path d="M262.6 115.4L258.8 133.5H266.4Z"/><path d="M278.3 110.3L274.4 129.2H282.3Z"/><path d="M298.5 110.8L293.9 132.4H303.0Z"/><path d="M315.8 116.0L312.2 133.2H319.4Z"/><path d="M328.6 111.9L324.4 131.7H332.7Z"/><path d="M346.2 108.4L341.3 131.8H351.1Z"/><path d="M360.0 118.6L356.9 133.2H363.0Z"/><path d="M375.2 110.0L370.2 133.9H380.2Z"/><path d="M387.2 115.2L383.5 133.0H391.0Z"/></g>
+<path d="M0 138 H400 V170 H0Z" fill="#2a4535"/>
+<g fill="#1f3b2d"><path d="M0.1 121.5L-4.6 144.0H4.8Z"/><path d="M7.3 130.8L3.8 147.6H10.8Z"/><path d="M14.2 125.9L10.1 145.3H18.3Z"/><path d="M24.0 128.6L20.4 145.7H27.6Z"/><path d="M29.5 119.5L23.6 147.9H35.5Z"/><path d="M37.6 125.6L33.4 145.5H41.8Z"/><path d="M42.4 120.4L36.4 148.7H48.3Z"/><path d="M48.3 125.9L44.5 144.4H52.2Z"/><path d="M55.5 123.7L50.7 146.5H60.3Z"/><path d="M62.4 129.5L59.1 145.5H65.8Z"/><path d="M69.7 124.8L64.7 148.7H74.7Z"/><path d="M77.8 123.5L72.9 146.7H82.7Z"/><path d="M84.6 131.6L81.1 148.4H88.1Z"/><path d="M91.8 119.5L85.9 147.8H97.8Z"/><path d="M97.1 122.0L92.5 143.6H101.6Z"/><path d="M104.9 126.5L101.3 143.4H108.4Z"/><path d="M109.9 126.8L106.1 145.0H113.8Z"/><path d="M116.1 127.9L112.8 143.9H119.5Z"/><path d="M123.1 122.1L118.7 143.2H127.6Z"/><path d="M133.1 119.3L128.0 143.9H138.3Z"/><path d="M137.4 124.3L133.0 145.2H141.8Z"/><path d="M143.7 121.1L137.8 149.0H149.5Z"/></g>
+<g fill="#1f3b2d"><path d="M252.3 120.7L247.5 143.5H257.1Z"/><path d="M258.8 123.8L254.5 144.6H263.2Z"/><path d="M270.8 124.9L267.0 143.1H274.6Z"/><path d="M279.8 120.5L274.8 143.9H284.7Z"/><path d="M286.0 129.8L282.6 146.2H289.5Z"/><path d="M296.6 119.1L290.7 147.2H302.5Z"/><path d="M301.3 122.9L296.9 144.0H305.7Z"/><path d="M312.2 124.2L307.3 147.7H317.1Z"/><path d="M318.3 128.7L314.3 147.9H322.3Z"/><path d="M329.9 119.9L324.1 147.8H335.8Z"/><path d="M337.4 118.0L331.9 144.4H343.0Z"/><path d="M344.3 122.2L339.8 143.2H348.7Z"/><path d="M350.1 124.6L346.0 144.6H354.3Z"/><path d="M361.8 116.3L355.6 145.7H368.0Z"/><path d="M371.4 118.9L365.1 148.7H377.6Z"/><path d="M376.8 125.3L372.8 144.4H380.8Z"/><path d="M384.3 127.9L380.4 146.7H388.3Z"/><path d="M396.2 118.1L390.3 145.9H402.0Z"/></g>
+<path d="M246 170 C236 160 214 156 222 148 C230 140 262 142 268 136 C274 131 262 128 250 128" fill="none" stroke="#3e7c8c" stroke-width="9" stroke-linecap="round"/>
+<path d="M246 170 C236 160 214 156 222 148 C230 140 262 142 268 136 C274 131 262 128 250 128" fill="none" stroke="#9cc9cf" stroke-width="1.5" stroke-dasharray="6 9" stroke-linecap="round"/>
+<path d="M110 170 C130 158 176 150 172 140 C168 132 150 132 158 126 C164 121 186 122 196 118" fill="none" stroke="#24261f" stroke-width="16" stroke-linecap="round"/>
+<path d="M110 170 C130 158 176 150 172 140 C168 132 150 132 158 126 C164 121 186 122 196 118" fill="none" stroke="#e0913a" stroke-width="1.6" stroke-dasharray="5 6"/>
+<g fill="#15291e"><path d="M7.2 133.1L-0.5 169.5H14.8Z"/><path d="M25.6 135.3L17.5 173.7H33.7Z"/><path d="M44.9 139.5L38.5 170.1H51.3Z"/><path d="M63.7 145.8L57.8 173.8H69.6Z"/><path d="M84.0 142.3L77.9 171.4H90.1Z"/><path d="M102.1 135.0L94.7 170.0H109.4Z"/></g>
+<g fill="#15291e"><path d="M301.5 149.7L296.3 174.4H306.7Z"/><path d="M329.7 149.3L324.5 174.0H334.9Z"/><path d="M351.8 137.3L344.7 171.1H358.9Z"/><path d="M366.6 144.7L361.5 169.1H371.7Z"/><path d="M391.7 138.5L384.6 172.2H398.7Z"/></g>
+<circle cx="168" cy="136" r="6" fill="#ffd27a" opacity=".3"/><circle cx="168" cy="136" r="2.2" fill="#ffe3a8"/>
+</svg>
+  <div>
+   <div class="htop"><span class="flags" id="flags" aria-label="Países do roteiro"></span><span class="count"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="cdown"></span></span></div>
+   <h1 id="tTitle">Sul do Brasil</h1>
+   <div class="hmeta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="tSub"></span></div>
+  </div>
+  <div>
+   <div class="hbtn"><button id="startBtn" type="button"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Iniciar percurso</span></button><button id="momentBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Registrar momento</span></button></div>
+   <p id="trackSt"></p>
+  </div>
+ </div>
+ <div id="install"></div>
+</div>
+
+<nav class="tabs">
+ <a href="#roteiro"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H16a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h7.5"/></svg>Roteiro</a>
+ <a href="#mapa"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa</a>
+ <a href="#diario"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Diário</a>
+ <a href="#aventura"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Aventura</a>
+ <a href="#gastos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/></svg>Gastos</a>
+</nav>
+
+<main class="wrap">
+
+<section data-v="roteiro">
+ <div class="rhead"><h2>Roteiro dia a dia</h2><button class="ib" id="qBtn" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><select id="flt" aria-label="Filtrar etapas"><option value="all">Todas as etapas</option><option value="pend">Pendentes</option><option value="done">Concluídas</option><option value="road">Deslocamentos</option><option value="tour">Passeios</option></select></div>
+ <input id="q" type="search" placeholder="Buscar cidade, ponto ou observação">
+ <div class="wxbar"><button id="wxBtn" type="button">Atualizar clima</button><span id="wxSt"></span></div>
+ <div id="days"></div>
+ <div class="row" style="margin-top:6px"><button class="btn g" id="copyBtn" type="button">Copiar roteiro</button><button class="btn" id="addDay" type="button">+ Adicionar dia</button><span class="status" id="copySt"></span></div>
+ <p class="note" style="margin-top:10px">Roteiro provisório: km, horários e pontos são estimativas. A linha no mapa liga os pontos em sequência (não é o traçado da estrada). Clima: Open-Meteo.</p>
+</section>
+
+<section data-v="mapa">
+ <h2>Mapa da viagem</h2>
+ <div class="prog">
+  <div><b id="pDays">0/0</b><span>dias concluídos</span></div>
+  <div><b id="pKm">0</b><span>km percorridos</span></div>
+  <div><b id="pVis">0</b><span>pontos visitados</span></div>
+  <div><b id="pLog">0</b><span>registros</span></div>
+ </div>
+ <p class="note" id="mapNote">Toque num marcador para ver o lugar, as fotos e os relatos. Toque no mapa para criar um ponto de passagem.</p>
+ <div class="mapbox" id="mapbox"><div id="lmap"></div><div class="mapbtns"><button id="fitBtn" type="button">Ver tudo</button><button id="bigBtn" type="button">Ampliar</button></div><div id="pickBar" hidden><span>Toque no mapa para escolher o local</span><button id="pickCancel" type="button">Cancelar</button></div></div>
+ <div class="leg"><span><i class="l1"></i>Destino</span><span><i class="l2"></i>Ponto planejado</span><span><i class="l3"></i>Visitado</span><span><i class="l4"></i>Registro do diário</span><span><i class="ln"></i>Rota planejada</span><span><i class="lg"></i>GPS gravado</span></div>
+</section>
+
+<section data-v="diario">
+ <h2>Diário de bordo</h2>
+ <div class="dtop">
+  <button class="btn big w" id="momentBtn2" type="button">Registrar momento</button>
+  <div class="here"><span id="hereTxt">Clima onde você está</span><button id="hereBtn" type="button">Ver agora</button></div>
+  <button class="btn g w" id="fullEntry" type="button">Novo registro completo</button>
+ </div>
+ <div id="logs"></div>
+</section>
+
+<section data-v="aventura">
+ <div class="ahero">
+  <h2>Minha Aventura</h2>
+  <p style="margin:0;color:#d3dfcc" id="aSub"></p>
+  <div class="nums"><div><b id="aDays">0</b><span>dias com registro</span></div><div><b id="aPlaces">0</b><span>lugares</span></div><div><b id="aPhotos">0</b><span>fotos</span></div><div><b id="aKm">0</b><span>km gravados</span></div></div>
+ </div>
+ <div class="seg" role="group" aria-label="Modo do álbum"><button type="button" data-am="time" aria-pressed="true">Linha do tempo</button><button type="button" data-am="place" aria-pressed="false">Por lugar</button></div>
+ <div id="amap"></div>
+ <div id="album"></div>
+</section>
+
+<section data-v="gastos">
+ <h2>Gastos</h2>
+ <p class="note">Previsto vem do roteiro (gasolina pelo consumo da moto + hospedagem, pedágio e comida de cada dia). Real é o que você lança aqui, em qualquer moeda.</p>
+ <div class="tot">
+  <div><b id="gPlan">R$ 0</b><span>previsto</span></div>
+  <div><b id="gTot">R$ 0</b><span>gasto real</span></div>
+  <div><b id="gLeft">—</b><span>sobra do orçamento</span></div>
+ </div>
+ <form class="box" id="fExp">
+  <label>Dia<select id="eDay"></select></label>
+  <label>Categoria<select id="eCat"></select></label>
+  <label>Valor<input id="eVal" type="number" inputmode="decimal" step="0.01" min="0" required></label>
+  <label>Moeda<select id="eCur"></select></label>
+  <label class="full">Descrição<input id="eDesc" maxlength="80" placeholder="Ex.: Abastecimento em Guarapuava"></label>
+  <div class="full"><button class="btn">Lançar gasto</button> <span class="status" id="stExp"></span></div>
+ </form>
+ <h3 style="font-size:20px">Previsto x real</h3>
+ <p class="note" style="margin:2px 0 0">Barra cinza: previsto. Barra verde: real.</p>
+ <div id="byCat"></div>
+ <h3 style="font-size:20px;margin-top:16px">Lançamentos</h3><div id="exps"></div>
+</section>
+
+<section data-v="ajustes">
+ <div class="rhead"><h2>Ajustes</h2><a class="btn g" href="#roteiro">Voltar</a></div>
+ <div class="set">
+  <h3>Viagem e moto</h3>
+  <label class="full">Nome da viagem<input id="cName" maxlength="40"></label>
+  <label class="full">Cidade de origem<input id="cHome" maxlength="60"></label>
+  <label>Consumo (km/l)<input id="cCons" type="number" inputmode="decimal" step="0.1" min="1"></label>
+  <label>Gasolina (R$/l)<input id="cPrice" type="number" inputmode="decimal" step="0.01" min="0"></label>
+  <label>Autonomia (km)<input id="cRange" type="number" inputmode="numeric" min="1"></label>
+  <label>Orçamento total (R$)<input id="cBudget" type="number" inputmode="decimal" min="0"></label>
+  <label>1 guarani (PYG) = R$<input id="rPYG" type="number" inputmode="decimal" step="any" min="0"></label>
+  <label>1 peso (ARS) = R$<input id="rARS" type="number" inputmode="decimal" step="any" min="0"></label>
+  <label>1 dólar (USD) = R$<input id="rUSD" type="number" inputmode="decimal" step="any" min="0"></label>
+  <div class="full"><button class="btn" id="saveCfg" type="button">Salvar ajustes</button> <span class="status" id="stCfg"></span></div>
+ </div>
+ <div class="set">
+  <h3>Armazenamento</h3>
+  <div class="full"><div class="meter"><i id="stoBar" style="width:0"></i></div><p class="status" id="stoTxt" style="margin:6px 0 0"></p></div>
+  <div class="full row"><button class="btn g" id="persistBtn" type="button">Proteger dados neste aparelho</button></div>
+ </div>
+ <div class="set">
+  <h3>Backup</h3>
+  <p class="note full">Fotos e registros ficam guardados no celular. O backup completo (.zip) leva tudo, fotos incluídas; no Android dá para enviar direto ao Google Drive.</p>
+  <div class="full row"><button class="btn" id="expZip" type="button">Backup completo (.zip)</button><button class="btn g" id="expJson" type="button">Só textos (.json)</button></div>
+  <a class="btn g full" id="dlLink" hidden>Baixar o arquivo de backup</a>
+  <label class="btn g full" style="color:var(--ink);font-size:16px">Restaurar backup (.zip ou .json)<input id="imp" type="file" accept=".zip,.json,application/zip,application/json" hidden></label>
+  <div class="full row"><button class="btn g" id="clrTrack" type="button">Apagar trajeto gravado</button><button class="btn r" id="reset" type="button">Voltar ao roteiro original</button></div>
+  <span class="status full" id="stBk"></span>
+ </div>
+ <div class="set"><h3>Checklist antes de sair</h3><div id="cks" class="full"></div></div>
+</section>
+</main>
+
+<!-- editor de dia -->
+<dialog id="dlg">
+ <form id="fDay" method="dialog">
+  <h3 id="dTitle">Editar dia</h3>
+  <label>Data<input id="dDate" type="date" required></label>
+  <label>Km do trecho<input id="dKm" type="number" inputmode="numeric" min="0"></label>
+  <label>Saindo de<input id="dFrom" maxlength="60" placeholder="Cidade, UF"></label>
+  <label>Chegando em<input id="dTo" maxlength="60" placeholder="Cidade, UF"></label>
+  <label>Saída<input id="dSai" type="time"></label>
+  <label>Chegada<input id="dChe" type="time"></label>
+  <label class="full">Observação<textarea id="dNotes"></textarea></label>
+  <label>Hospedagem (R$)<input id="dHosp" type="number" inputmode="decimal" min="0"></label>
+  <label>Pedágio (R$)<input id="dPed" type="number" inputmode="decimal" min="0"></label>
+  <label>Comida (R$)<input id="dAli" type="number" inputmode="decimal" min="0"></label>
+  <p class="note full" style="margin:0">Os pontos de passagem deste dia são editados na lista do próprio dia.</p>
+  <div class="full row"><button class="btn g" type="button" id="dUp">↑ Subir</button><button class="btn g" type="button" id="dDown">↓ Descer</button><button class="btn r" type="button" id="dDel">Apagar dia</button></div>
+  <div class="full row" style="justify-content:flex-end"><button class="btn g" type="button" id="dCancel">Cancelar</button><button class="btn">Salvar</button></div>
+  <span class="status full" id="dSt"></span>
+ </form>
+</dialog>
+
+<!-- editor de ponto de passagem -->
+<dialog id="wdlg" class="sheet">
+ <form id="fWp" method="dialog">
+  <h3 id="wTitle">Ponto de passagem</h3>
+  <label class="full">Nome<input id="wName" maxlength="80" required placeholder="Ex.: Serra da Graciosa"></label>
+  <label>Categoria<select id="wCat"></select></label>
+  <label>No trecho do dia<select id="wStop"></select></label>
+  <div class="full locbox">
+   <label>Endereço ou nome para buscar<span class="row" style="flex-wrap:nowrap"><input id="wAddr" maxlength="160" placeholder="Ex.: Mirante da Serra do Rio do Rastro"><button class="btn g" id="wSearch" type="button">Buscar</button></span></label>
+   <div class="res" id="wRes"></div>
+   <div id="wLoc" class="status"></div>
+   <div class="row"><button type="button" id="wPick">Escolher no mapa</button><button type="button" id="wHere">Usar minha posição</button><button type="button" id="wClr">Tirar localização</button></div>
+  </div>
+  <label class="full">Nota pessoal<textarea id="wNote" placeholder="Por que parar aqui, horário, dica…"></textarea></label>
+  <label class="chk2 full"><input type="checkbox" id="wVis"> Já visitei este ponto</label>
+  <div class="full row"><button class="btn r" type="button" id="wDel">Excluir ponto</button></div>
+  <div class="full row" style="justify-content:flex-end"><button class="btn g" type="button" id="wCancel">Cancelar</button><button class="btn">Salvar ponto</button></div>
+  <span class="status full" id="wSt"></span>
+ </form>
+</dialog>
+
+<!-- registrar momento / editar registro -->
+<dialog id="mdlg" class="sheet">
+ <form id="fMom" method="dialog">
+  <h3 id="mTitle">Registrar momento</h3>
+  <div class="full pickrow">
+   <label class="btn big"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Câmera<input id="mCam" type="file" accept="image/*" capture="environment" hidden></label>
+   <label class="btn g big"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Galeria<input id="mGal" type="file" accept="image/*" multiple hidden></label>
+  </div>
+  <div class="full pend" id="mPend"></div>
+  <label class="full">Observação<textarea id="mTxt" placeholder="O que está acontecendo?"></textarea></label>
+  <div class="full locbox">
+   <div id="mLoc">Localização: buscando…</div>
+   <div id="mExif" hidden></div>
+   <label>Lugar planejado<select id="mWp"></select></label>
+   <label class="chk2" id="mVisL"><input type="checkbox" id="mVis" checked> Marcar este ponto como visitado</label>
+   <div class="row"><button type="button" id="mGps">Atualizar GPS</button><button type="button" id="mPick">Escolher no mapa</button></div>
+  </div>
+  <details class="full" id="mMore">
+   <summary style="min-height:44px;display:flex;align-items:center;font-weight:700">Mais detalhes</summary>
+   <div style="display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px">
+    <label class="full">Título<input id="mTit" maxlength="80" placeholder="Ex.: Descida do Rio do Rastro"></label>
+    <label>Data e hora<input id="mWhen" type="datetime-local"></label>
+    <label>Dia do roteiro<select id="mStop"></select></label>
+    <div class="full chips" id="mTypes"><button type="button" data-t="momento">Momento</button><button type="button" data-t="visita">Visita</button><button type="button" data-t="parada">Parada</button><button type="button" data-t="abastecimento">Abastecimento</button><button type="button" data-t="nota">Nota</button></div>
+    <label>Km do hodômetro<input id="mOdo" type="number" inputmode="numeric" min="0"></label>
+   </div>
+  </details>
+  <div class="full row"><button class="btn r" type="button" id="mDel" hidden>Excluir registro</button></div>
+  <div class="full row" style="justify-content:flex-end"><button class="btn g" type="button" id="mCancel">Cancelar</button><button class="btn big" id="mSave">Salvar momento</button></div>
+  <span class="status full" id="mSt"></span>
+ </form>
+</dialog>
+
+<!-- visualizador de fotos -->
+<dialog id="viewer"><div class="vb"><button type="button" id="vPrev" aria-label="Foto anterior">‹</button><button type="button" id="vNext" aria-label="Próxima foto">›</button><button type="button" id="vClose" aria-label="Fechar">×</button></div><div class="vs" id="vs"></div></dialog>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
